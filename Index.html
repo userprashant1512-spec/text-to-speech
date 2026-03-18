@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="css/style.css"> -->
+    <style>
+
+        #box{
+            height: 400px;
+            width: 400px;
+            background-color: beige;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 10px 10px 15px grey;
+            border-radius: 20px;
+            margin: 50px auto;
+        }
+        #box>textarea{
+          height: 200px;
+          width: 100%;
+          border-radius: 10px;
+          padding: 20px;
+          box-sizing: border-box;
+        }
+        button{
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <h2>Text TO Speech</h2>
+       <textarea name="meassgae" id="text"></textarea>
+       <br>
+       <br>
+       <button onclick="speech()">submit</button>
+    </div>
+    <script>
+        function speech(){
+              let text=document.querySelector('#text');
+              if(text.value.trim()==''){
+                window.alert('Enter some Text');
+                return;
+              }
+
+            let speech= new SpeechSynthesisUtterance(text.value.trim()); 
+            speech.lang='hi-IN';
+            speechSynthesis.speak(speech);
+            
+        }
+    </script>
+</body>
+</html>
